@@ -587,5 +587,7 @@
 {"fecha": "2026-11-29T02:30:00-03:00", "valor_m": 3.5, "fuente": "estacion"},
 {"fecha": "2026-11-29T03:00:00-03:00", "valor_m": 3.5, "fuente": "estacion"},
 {"fecha": "2026-11-29T03:30:00-03:00", "valor_m": 3.5, "fuente": "estacion"},
-{"fecha": "2026-11-29T04:00:00-03:00", "valor_m": 3.5, "fuente": "estacion"}
+{"fecha": "2026-11-29T04:00:00-03:00", "valor_m": 3.5, "fuente": "estacion"},
+{"fecha": "2026-11-29T04:30:00-03:00", "valor_m": 3.5, "fuente": "estacion"},
+{"fecha": "2026-11-29T05:00:00-03:00", "valor_m": 3.5, "fuente": "estacion"}
 ]
