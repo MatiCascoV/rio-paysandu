@@ -1,9 +1,9 @@
 {
-  "generado": "2026-11-29T14:13:59-03:00",
+  "generado": "2026-11-29T14:25:47-03:00",
   "cero": "Local",
   "altura_actual": {
     "valor_m": 3.51,
-    "fecha": "2026-11-29T13:00:00-03:00",
+    "fecha": "2026-11-29T14:00:00-03:00",
     "variacion_m": 0.0,
     "periodo": "30 min",
     "estado": "estacionado",
@@ -28,7 +28,6 @@
   },
   "nivel": "normal",
   "avisos": [
-    "fuente_no_disponible",
     "pronostico_no_disponible"
   ]
 }
