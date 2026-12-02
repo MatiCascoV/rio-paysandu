@@ -1,5 +1,3 @@
-import 'dart:io' show Platform;
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -16,6 +14,7 @@ import '../reporte.dart';
 import '../tema.dart';
 import '../textos.dart';
 import 'comunes.dart';
+import 'inicio.dart' show estadoInicio;
 
 /// Lo que la pestaña necesita del teléfono. En las pruebas se cambia por uno falso.
 abstract class ControlAvisos {
@@ -62,6 +61,18 @@ Future<({String version, String build})> _versionDelPaquete() async {
   return (version: info.version, build: info.buildNumber);
 }
 
+const _canalSistema = MethodChannel('uy.miriouy.app/sistema');
+
+/// Versión de Android ("14 (API 34)"), o "desconocida" si el teléfono no la da.
+Future<String> _versionDeAndroid() async {
+  if (kIsWeb) return 'web';
+  try {
+    return await _canalSistema.invokeMethod<String>('versionAndroid') ?? 'desconocida';
+  } catch (_) {
+    return 'desconocida';
+  }
+}
+
 /// Abre el correo; false si no hay app que lo maneje. En las pruebas se cambia por uno falso.
 typedef AbrirCorreo = Future<bool> Function(Uri mailto);
 
@@ -75,6 +86,7 @@ class PantallaAjustes extends StatefulWidget {
   final VoidCallback? alCambiar;
   final ControlAvisos control;
   final LeerVersion leerVersion;
+  final Future<String> Function() leerAndroid;
   final AbrirCorreo abrirCorreo;
 
   const PantallaAjustes({
@@ -85,6 +97,7 @@ class PantallaAjustes extends StatefulWidget {
     this.alCambiar,
     this.control = const ControlAvisosDelTelefono(),
     this.leerVersion = _versionDelPaquete,
+    this.leerAndroid = _versionDeAndroid,
     this.abrirCorreo = _abrirCorreoDelTelefono,
   });
 
@@ -98,6 +111,7 @@ class _PantallaAjustesState extends State<PantallaAjustes> with WidgetsBindingOb
   bool _sinPermiso = false;
   bool _fallo = false;
   bool _sincronizando = false;
+  bool _enviando = false;
 
   PreferenciasAvisos get _p => PreferenciasAvisos.leer(widget.prefs);
 
@@ -210,20 +224,31 @@ class _PantallaAjustesState extends State<PantallaAjustes> with WidgetsBindingOb
 
   /// Abre el correo con el reporte armado. No manda nada: la persona lo ve y lo envía ella.
   Future<void> _reportar() async {
+    if (_enviando) return;
+    setState(() => _enviando = true);
     var abierto = false;
     try {
-      final v = await widget.leerVersion();
+      var version = 'desconocida';
+      var build = 'desconocido';
+      try {
+        final v = await widget.leerVersion();
+        version = v.version;
+        build = v.build;
+      } catch (_) {}
+      final ahora = DateTime.now();
       final datos = DatosReporte.desde(
-        version: v.version,
-        build: v.build,
-        androidVersion: kIsWeb ? 'web' : Platform.operatingSystemVersion,
-        ahora: DateTime.now(),
+        version: version,
+        build: build,
+        androidVersion: await widget.leerAndroid().catchError((_) => 'desconocida'),
+        ahora: ahora,
         actual: widget.datos?.actual,
-        horasSinDato: widget.config?.horasSinDato ?? 48,
-        avisos: _p,
+        desactualizado: estadoInicio(widget.datos, widget.config ?? const Config(urlBase: ''), ahora).viejo,
+        avisoUrgente: _urgente,
+        resumenDelDia: _resumen,
       );
       abierto = await widget.abrirCorreo(armarMailto(datos));
     } catch (_) {}
+    if (mounted) setState(() => _enviando = false);
     if (abierto || !mounted) return;
     await showDialog<void>(context: context, builder: (_) => const _DialogoSinCorreo());
   }
@@ -431,7 +456,7 @@ class _PantallaAjustesState extends State<PantallaAjustes> with WidgetsBindingOb
                   width: double.infinity,
                   child: FilledButton.icon(
                     style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
-                    onPressed: _reportar,
+                    onPressed: _enviando ? null : _reportar,
                     icon: const Icon(Icons.mail_outline),
                     label: const Text('Reportar un problema'),
                   ),

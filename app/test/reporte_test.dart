@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -66,19 +68,21 @@ void main() {
     expect(_cuerpo(_datos(l: l, viejo: false)), contains('3,50 m (no marcado como desactualizado)'));
   });
 
-  test('DatosReporte.desde marca desactualizado según la antigüedad de la lectura', () {
+  test('DatosReporte.desde usa el criterio de desactualizado que se le pasa', () {
     final ahora = DateTime.utc(2026, 11, 6, 12);
-    final avisos = const PreferenciasAvisos();
-    DatosReporte armar(DateTime fecha) => DatosReporte.desde(
+    DatosReporte armar(bool viejo, {Actual? actual}) => DatosReporte.desde(
           version: '1',
           build: '1',
           androidVersion: 'x',
           ahora: ahora,
-          actual: Actual(altura: Lectura(valorM: 3, fecha: fecha), nivel: Nivel.normal),
-          avisos: avisos,
+          actual: actual ?? Actual(altura: Lectura(valorM: 3, fecha: ahora), nivel: Nivel.normal),
+          desactualizado: viejo,
+          avisoUrgente: true,
+          resumenDelDia: false,
         );
-    expect(armar(ahora.subtract(const Duration(hours: 1))).desactualizado, false);
-    expect(armar(ahora.subtract(const Duration(hours: 60))).desactualizado, true);
+    expect(armar(true).desactualizado, true);
+    expect(armar(false).desactualizado, false);
+    expect(armar(true, actual: const Actual(nivel: Nivel.sinDato)).desactualizado, isNull);
   });
 
   test('no incluye nada que identifique al teléfono o a la persona', () {
@@ -93,11 +97,19 @@ void main() {
   });
 
   group('botón en Avisos', () {
-    Future<List<Uri>> montar(WidgetTester t, {required bool abre}) async {
+    Future<List<Uri>> montar(
+      WidgetTester t, {
+      required bool abre,
+      _Falso? control,
+      Datos datos = const Datos(),
+      LeerVersion? leerVersion,
+      Future<void> Function()? esperar,
+      Map<String, Object> prefsIniciales = const {},
+    }) async {
       t.view.physicalSize = const Size(1080, 6000);
       t.view.devicePixelRatio = 2.0;
       addTearDown(t.view.reset);
-      SharedPreferences.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues(prefsIniciales);
       final prefs = await SharedPreferences.getInstance();
       final lanzados = <Uri>[];
       await t.pumpWidget(MaterialApp(
@@ -107,11 +119,13 @@ void main() {
         home: Scaffold(
           body: PantallaAjustes(
             prefs: prefs,
-            datos: const Datos(),
-            control: _Falso(),
-            leerVersion: () async => (version: '2.3.4', build: '9'),
+            datos: datos,
+            control: control ?? _Falso(),
+            leerVersion: leerVersion ?? () async => (version: '2.3.4', build: '9'),
+            leerAndroid: () async => '14 (API 34)',
             abrirCorreo: (u) async {
               lanzados.add(u);
+              if (esperar != null) await esperar();
               return abre;
             },
           ),
@@ -131,6 +145,78 @@ void main() {
       expect(lanzados, hasLength(1));
       expect(Uri.splitQueryString(lanzados.single.query)['subject'], contains('(v2.3.4)'));
       expect(find.byType(AlertDialog), findsNothing);
+    });
+
+
+    String cuerpoDe(Uri u) => Uri.splitQueryString(u.query)['body']!;
+
+    testWidgets('con el permiso denegado el reporte dice avisos apagados, como la pantalla', (t) async {
+      final lanzados = await montar(
+        t,
+        abre: true,
+        control: _Falso(permiso: false),
+        prefsIniciales: {claveUrgente: true, claveResumen: true},
+      );
+      await t.tap(find.text('Reportar un problema'));
+      await t.pumpAndSettle();
+      expect(cuerpoDe(lanzados.single), contains('Avisos: urgente no, resumen no'));
+    });
+
+    testWidgets('con el permiso concedido el reporte refleja las preferencias', (t) async {
+      final lanzados = await montar(t, abre: true, prefsIniciales: {claveUrgente: true, claveResumen: false});
+      await t.tap(find.text('Reportar un problema'));
+      await t.pumpAndSettle();
+      expect(cuerpoDe(lanzados.single), contains('Avisos: urgente sí, resumen no'));
+    });
+
+    testWidgets('un dato de 10 horas se reporta desactualizado (mismo criterio que Inicio)', (t) async {
+      final fecha = DateTime.now().subtract(const Duration(hours: 10));
+      final lanzados = await montar(
+        t,
+        abre: true,
+        datos: Datos(actual: Actual(altura: Lectura(valorM: 3.5, fecha: fecha), nivel: Nivel.normal)),
+      );
+      await t.tap(find.text('Reportar un problema'));
+      await t.pumpAndSettle();
+      expect(cuerpoDe(lanzados.single), contains('(marcado como desactualizado)'));
+    });
+
+    testWidgets('un dato de 1 hora no se reporta desactualizado', (t) async {
+      final fecha = DateTime.now().subtract(const Duration(hours: 1));
+      final lanzados = await montar(
+        t,
+        abre: true,
+        datos: Datos(actual: Actual(altura: Lectura(valorM: 3.5, fecha: fecha), nivel: Nivel.normal)),
+      );
+      await t.tap(find.text('Reportar un problema'));
+      await t.pumpAndSettle();
+      expect(cuerpoDe(lanzados.single), contains('(no marcado como desactualizado)'));
+    });
+
+    testWidgets('si falla leer la versión igual abre el correo, con versión desconocida', (t) async {
+      final lanzados = await montar(t, abre: true, leerVersion: () async => throw Exception('sin versión'));
+      await t.tap(find.text('Reportar un problema'));
+      await t.pumpAndSettle();
+      expect(lanzados, hasLength(1));
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(Uri.splitQueryString(lanzados.single.query)['subject'], contains('(vdesconocida)'));
+      expect(cuerpoDe(lanzados.single), contains('App: desconocida (build desconocido)'));
+    });
+
+    testWidgets('un segundo toque mientras se abre el correo no abre otro', (t) async {
+      final espera = Completer<void>();
+      final lanzados = await montar(t, abre: true, esperar: () => espera.future);
+      await t.tap(find.text('Reportar un problema'));
+      await t.pump();
+      await t.tap(find.text('Reportar un problema'), warnIfMissed: false);
+      await t.pump();
+      espera.complete();
+      await t.pumpAndSettle();
+      expect(lanzados, hasLength(1));
+      // Al terminar, el botón vuelve a andar.
+      await t.tap(find.text('Reportar un problema'));
+      await t.pumpAndSettle();
+      expect(lanzados, hasLength(2));
     });
 
     testWidgets('sin app de correo muestra la dirección para copiar', (t) async {
@@ -153,8 +239,10 @@ void main() {
 }
 
 class _Falso implements ControlAvisos {
+  final bool permiso;
+  _Falso({this.permiso = true});
   @override
-  Future<bool?> permitidas() async => true;
+  Future<bool?> permitidas() async => permiso;
   @override
   Future<bool> pedirPermiso() async => true;
   @override

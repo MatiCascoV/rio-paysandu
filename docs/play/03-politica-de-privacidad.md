@@ -20,7 +20,7 @@ personal, no usa tu ubicación, no tiene publicidad y no usa Google Analytics ni
 
 **Importante:** apagar los avisos quita las suscripciones a los temas, pero **no borra el identificador de instalación**: Firebase se lo asigna a la app desde que se abre y sigue hasta que la desinstales (o borres sus datos).
 
-Lo único que pasa fuera de tu teléfono es esto:
+Lo único que la app hace por su cuenta fuera de tu teléfono es esto. (Aparte, hay dos cosas que pasan solo si vos las iniciás: el correo del botón «Reportar un problema» y el enlace a GitHub; se explican más abajo.)
 
 | Dato | Para qué | Quién lo recibe |
 |---|---|---|
