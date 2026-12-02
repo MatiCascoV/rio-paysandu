@@ -602,5 +602,6 @@
 {"fecha": "2026-12-01T20:30:00-03:00", "valor_m": 3.71, "fuente": "estacion"},
 {"fecha": "2026-12-01T21:00:00-03:00", "valor_m": 3.72, "fuente": "estacion"},
 {"fecha": "2026-12-01T21:30:00-03:00", "valor_m": 3.72, "fuente": "estacion"},
-{"fecha": "2026-12-01T22:00:00-03:00", "valor_m": 3.72, "fuente": "estacion"}
+{"fecha": "2026-12-01T22:00:00-03:00", "valor_m": 3.72, "fuente": "estacion"},
+{"fecha": "2026-12-01T23:00:00-03:00", "valor_m": 3.73, "fuente": "estacion"}
 ]
