@@ -1,12 +1,12 @@
 {
-  "generado": "2026-12-06T00:14:28-03:00",
+  "generado": "2026-12-06T01:15:23-03:00",
   "cero": "Local",
   "altura_actual": {
     "valor_m": 3.94,
-    "fecha": "2026-12-06T00:00:00-03:00",
-    "variacion_m": 0.0,
+    "fecha": "2026-12-06T01:00:00-03:00",
+    "variacion_m": 0.01,
     "periodo": "30 min",
-    "estado": "estacionado",
+    "estado": "crece",
     "fuente": "CARU – estación automática Paysandú",
     "url": "http://190.0.152.194:8080/alturas/web/user/estacion/19/0"
   },
