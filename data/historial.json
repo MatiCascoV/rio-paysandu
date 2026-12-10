@@ -646,5 +646,6 @@
 {"fecha": "2026-12-10T06:00:00-03:00", "valor_m": 3.08, "fuente": "prefectura"},
 {"fecha": "2026-12-10T06:30:00-03:00", "valor_m": 3.07, "fuente": "estacion"},
 {"fecha": "2026-12-10T07:00:00-03:00", "valor_m": 3.07, "fuente": "estacion"},
+{"fecha": "2026-12-10T07:30:00-03:00", "valor_m": 3.07, "fuente": "estacion"},
 {"fecha": "2026-12-10T08:00:00-03:00", "valor_m": 3.07, "fuente": "estacion"}
 ]
