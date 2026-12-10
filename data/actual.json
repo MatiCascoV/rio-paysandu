@@ -1,9 +1,9 @@
 {
-  "generado": "2026-12-10T08:04:45-03:00",
+  "generado": "2026-12-10T08:15:10-03:00",
   "cero": "Local",
   "altura_actual": {
     "valor_m": 3.07,
-    "fecha": "2026-12-10T07:00:00-03:00",
+    "fecha": "2026-12-10T08:00:00-03:00",
     "variacion_m": 0.0,
     "periodo": "30 min",
     "estado": "estacionado",
@@ -27,5 +27,7 @@
     "url_informe": "https://caru.org.uy/nuevositio/wp-content/uploads/2026/10/20261022-Crecida.pdf"
   },
   "nivel": "normal",
-  "avisos": []
+  "avisos": [
+    "pronostico_no_disponible"
+  ]
 }
