@@ -1,9 +1,9 @@
 {
-  "generado": "2026-12-16T06:13:36-03:00",
+  "generado": "2026-12-16T07:14:44-03:00",
   "cero": "Local",
   "altura_actual": {
-    "valor_m": 3.3,
-    "fecha": "2026-12-16T06:00:00-03:00",
+    "valor_m": 3.32,
+    "fecha": "2026-12-16T07:00:00-03:00",
     "variacion_m": 0.01,
     "periodo": "30 min",
     "estado": "crece",
