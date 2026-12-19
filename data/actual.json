@@ -1,9 +1,9 @@
 {
-  "generado": "2026-12-19T14:19:11-03:00",
+  "generado": "2026-12-19T15:21:07-03:00",
   "cero": "Local",
   "altura_actual": {
-    "valor_m": 4.39,
-    "fecha": "2026-12-19T14:00:00-03:00",
+    "valor_m": 4.41,
+    "fecha": "2026-12-19T15:00:00-03:00",
     "variacion_m": 0.01,
     "periodo": "30 min",
     "estado": "crece",
@@ -28,7 +28,6 @@
   },
   "nivel": "alerta",
   "avisos": [
-    "dato_a_verificar",
     "pronostico_no_disponible"
   ]
 }
