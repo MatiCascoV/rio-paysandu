@@ -692,5 +692,7 @@
 {"fecha": "2026-12-20T02:30:00-03:00", "valor_m": 4.58, "fuente": "estacion"},
 {"fecha": "2026-12-20T03:00:00-03:00", "valor_m": 4.58, "fuente": "estacion"},
 {"fecha": "2026-12-20T03:30:00-03:00", "valor_m": 4.59, "fuente": "estacion"},
-{"fecha": "2026-12-20T04:00:00-03:00", "valor_m": 4.6, "fuente": "estacion"}
+{"fecha": "2026-12-20T04:00:00-03:00", "valor_m": 4.6, "fuente": "estacion"},
+{"fecha": "2026-12-20T04:30:00-03:00", "valor_m": 4.61, "fuente": "estacion"},
+{"fecha": "2026-12-20T05:00:00-03:00", "valor_m": 4.61, "fuente": "estacion"}
 ]
