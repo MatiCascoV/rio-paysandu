@@ -648,6 +648,7 @@
 {"fecha": "2026-12-20T05:00:00-03:00", "valor_m": 4.61, "fuente": "estacion"},
 {"fecha": "2026-12-20T05:30:00-03:00", "valor_m": 4.62, "fuente": "estacion"},
 {"fecha": "2026-12-20T06:00:00-03:00", "valor_m": 4.63, "fuente": "estacion"},
+{"fecha": "2026-12-20T06:00:00-03:00", "valor_m": 4.65, "fuente": "prefectura"},
 {"fecha": "2026-12-20T06:30:00-03:00", "valor_m": 4.63, "fuente": "estacion"},
 {"fecha": "2026-12-20T07:00:00-03:00", "valor_m": 4.63, "fuente": "estacion"},
 {"fecha": "2026-12-20T07:30:00-03:00", "valor_m": 4.65, "fuente": "estacion"},
@@ -696,7 +697,9 @@
 {"fecha": "2026-12-21T05:00:00-03:00", "valor_m": 4.84, "fuente": "estacion"},
 {"fecha": "2026-12-21T05:30:00-03:00", "valor_m": 4.85, "fuente": "estacion"},
 {"fecha": "2026-12-21T06:00:00-03:00", "valor_m": 4.85, "fuente": "estacion"},
-{"fecha": "2026-12-21T06:00:00-03:00", "valor_m": 4.65, "fuente": "prefectura"},
+{"fecha": "2026-12-21T06:00:00-03:00", "valor_m": 4.88, "fuente": "prefectura"},
 {"fecha": "2026-12-21T06:30:00-03:00", "valor_m": 4.85, "fuente": "estacion"},
-{"fecha": "2026-12-21T07:00:00-03:00", "valor_m": 4.86, "fuente": "estacion"}
+{"fecha": "2026-12-21T07:00:00-03:00", "valor_m": 4.86, "fuente": "estacion"},
+{"fecha": "2026-12-21T07:30:00-03:00", "valor_m": 4.86, "fuente": "estacion"},
+{"fecha": "2026-12-21T08:00:00-03:00", "valor_m": 4.87, "fuente": "estacion"}
 ]
