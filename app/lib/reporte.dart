@@ -1,4 +1,3 @@
-import 'avisos.dart';
 import 'modelos.dart';
 import 'textos.dart';
 
@@ -14,7 +13,7 @@ class DatosReporte {
   final String version;
   final String build;
 
-  /// Texto de Platform.operatingSystemVersion.
+  /// Versión de Android, por ejemplo "14 (API 34)", o "desconocida".
   final String androidVersion;
 
   /// Fecha y hora del teléfono al armar el reporte.
@@ -47,8 +46,9 @@ class DatosReporte {
     required String androidVersion,
     required DateTime ahora,
     Actual? actual,
-    int horasSinDato = 48,
-    required PreferenciasAvisos avisos,
+    required bool desactualizado,
+    required bool avisoUrgente,
+    required bool resumenDelDia,
   }) {
     final lectura = actual?.altura;
     return DatosReporte(
@@ -57,9 +57,9 @@ class DatosReporte {
       androidVersion: androidVersion,
       ahora: ahora,
       ultimaLectura: lectura,
-      desactualizado: lectura == null ? null : actual!.nivelVigente(ahora, horasSinDato) == Nivel.sinDato,
-      avisoUrgente: avisos.urgente,
-      resumenDelDia: avisos.resumen,
+      desactualizado: lectura == null ? null : desactualizado,
+      avisoUrgente: avisoUrgente,
+      resumenDelDia: resumenDelDia,
     );
   }
 }

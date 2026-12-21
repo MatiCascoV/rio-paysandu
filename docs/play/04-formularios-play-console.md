@@ -157,6 +157,6 @@ seguimiento de salud. Responder «No» en todas las casillas de «Funciones fina
 
 - Categoría de la app: **Herramientas** (decidido por el dueño el 6/11/2026; evita «Noticias y revistas» y su
   declaración).
-- Datos de contacto públicos: **matiascas13@gmail.com** (decidido el 6/11/2026; es el mismo de la política);
+- Datos de contacto públicos: **mcasco.paysandu@gmail.com** (decidido el 6/11/2026; es el mismo de la política);
   sitio web opcional (la política).
 - Texto de la ficha y capturas: ver `05`.
