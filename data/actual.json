@@ -1,9 +1,9 @@
 {
-  "generado": "2026-12-23T00:16:37-03:00",
+  "generado": "2026-12-23T00:28:25-03:00",
   "cero": "Local",
   "altura_actual": {
-    "valor_m": 5.15,
-    "fecha": "2026-12-22T23:00:00-03:00",
+    "valor_m": 5.16,
+    "fecha": "2026-12-23T00:00:00-03:00",
     "variacion_m": 0.01,
     "periodo": "30 min",
     "estado": "crece",
@@ -28,7 +28,6 @@
   },
   "nivel": "alerta",
   "avisos": [
-    "fuente_no_disponible",
     "pronostico_no_disponible"
   ]
 }
