@@ -1,21 +1,21 @@
 {
-  "generado": "2026-12-27T16:58:58-03:00",
+  "generado": "2026-12-27T17:09:03-03:00",
   "cero": "Local",
   "altura_actual": {
-    "valor_m": 5.92,
-    "fecha": "2026-12-27T16:55:00-03:00",
-    "variacion_m": -0.98,
-    "periodo": "10 hs",
-    "estado": "baja",
-    "fuente": "CARU – registro de puertos (Prefectura), Paysandú",
-    "url": "http://190.0.152.194:8080/alturas/web/user/altura/24"
+    "valor_m": 6.94,
+    "fecha": "2026-12-27T16:00:00-03:00",
+    "variacion_m": 0.0,
+    "periodo": "30 min",
+    "estado": "estacionado",
+    "fuente": "CARU – estación automática Paysandú",
+    "url": "http://190.0.152.194:8080/alturas/web/user/estacion/19/0"
   },
   "lectura_prefectura": {
-    "valor_m": 5.92,
-    "fecha": "2026-12-27T16:55:00-03:00",
-    "variacion_m": -0.98,
-    "periodo": "10 hs",
-    "estado": "baja",
+    "valor_m": 6.9,
+    "fecha": "2026-12-27T06:00:00-03:00",
+    "variacion_m": 1.34,
+    "periodo": "60 hs",
+    "estado": null,
     "url": "http://190.0.152.194:8080/alturas/web/user/altura/24"
   },
   "pronostico": {
@@ -30,10 +30,5 @@
   "avisos": [
     "dato_a_verificar",
     "pronostico_no_disponible"
-  ],
-  "nivel_retenido": {
-    "fecha_lectura": "2026-12-27T16:55:00-03:00",
-    "desde": "2026-12-27T16:58:58-03:00",
-    "nivel": "alerta"
-  }
+  ]
 }
