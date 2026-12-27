@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-27T17:19:17-03:00",
+  "generado": "2026-12-27T17:29:43-03:00",
   "cero": "Local",
   "altura_actual": {
     "valor_m": 6.95,
@@ -13,8 +13,8 @@
   "lectura_prefectura": {
     "valor_m": 6.9,
     "fecha": "2026-12-27T06:00:00-03:00",
-    "variacion_m": 1.34,
-    "periodo": "60 hs",
+    "variacion_m": 0.52,
+    "periodo": "24 hs",
     "estado": null,
     "url": "http://190.0.152.194:8080/alturas/web/user/altura/24"
   },
