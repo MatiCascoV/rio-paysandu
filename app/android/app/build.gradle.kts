@@ -9,7 +9,8 @@ plugins {
 
 android {
     namespace = "uy.miriouy.app"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications 23 exige compileSdk 37 (CheckAarMetadata); no depende de flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

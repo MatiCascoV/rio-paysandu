@@ -61,6 +61,13 @@ jobs:
           cache-dependency-path: |
             app/android/**/*.gradle*
             app/android/gradle/wrapper/gradle-wrapper.properties
+      # flutter_local_notifications 23 compila contra compileSdk 37: se instala fijado por si el runner no lo trae.
+      - name: Instalar Android SDK platform 37.0
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0"
       # Sin subosito/flutter-action: es una acción compuesta que referencia actions/cache@v5 sin SHA y
       # GitHub la rechaza al cargarla (sha_pinning_required) aunque el caché esté desactivado.
       # Flutter 3.47.7 = commit abaf9c523780a608bd46686fd5e53740a07077f8 (tag 3.47.7 de flutter/flutter).
