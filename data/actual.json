@@ -1,9 +1,9 @@
 {
-  "generado": "2026-12-27T17:09:03-03:00",
+  "generado": "2026-12-27T17:19:17-03:00",
   "cero": "Local",
   "altura_actual": {
-    "valor_m": 6.94,
-    "fecha": "2026-12-27T16:00:00-03:00",
+    "valor_m": 6.95,
+    "fecha": "2026-12-27T17:00:00-03:00",
     "variacion_m": 0.0,
     "periodo": "30 min",
     "estado": "estacionado",
@@ -28,7 +28,6 @@
   },
   "nivel": "evacuacion",
   "avisos": [
-    "dato_a_verificar",
     "pronostico_no_disponible"
   ]
 }
