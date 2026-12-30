@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-29T23:25:56-03:00",
+  "generado": "2026-12-30T00:16:59-03:00",
   "cero": "Local",
   "altura_actual": {
     "valor_m": 7.07,
@@ -28,6 +28,7 @@
   },
   "nivel": "evacuacion",
   "avisos": [
+    "fuente_no_disponible",
     "pronostico_no_disponible"
   ]
 }
