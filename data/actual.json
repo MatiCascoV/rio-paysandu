@@ -1,5 +1,5 @@
 {
-  "generado": "2027-01-01T03:33:14-03:00",
+  "generado": "2027-01-01T06:05:47-03:00",
   "cero": "Local",
   "altura_actual": {
     "valor_m": 7.2,
@@ -28,6 +28,7 @@
   },
   "nivel": "evacuacion",
   "avisos": [
+    "dato_desactualizado",
     "pronostico_no_disponible"
   ]
 }
