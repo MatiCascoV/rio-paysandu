@@ -751,5 +751,7 @@
 {"fecha": "2027-01-02T03:30:00-03:00", "valor_m": 7.09, "fuente": "estacion"},
 {"fecha": "2027-01-02T04:00:00-03:00", "valor_m": 7.09, "fuente": "estacion"},
 {"fecha": "2027-01-02T04:30:00-03:00", "valor_m": 7.09, "fuente": "estacion"},
-{"fecha": "2027-01-02T05:00:00-03:00", "valor_m": 7.09, "fuente": "estacion"}
+{"fecha": "2027-01-02T05:00:00-03:00", "valor_m": 7.09, "fuente": "estacion"},
+{"fecha": "2027-01-02T05:30:00-03:00", "valor_m": 7.08, "fuente": "estacion"},
+{"fecha": "2027-01-02T06:00:00-03:00", "valor_m": 7.07, "fuente": "estacion"}
 ]
